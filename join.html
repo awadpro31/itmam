@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>التسجيل للعمل | Dora Solutions</title>
-<meta name="description" content="سجّل بياناتك للعمل مع دورا سوليوشنز — Register to work with Dora Solutions">
+<title>التسجيل للعمل | Dora Link Solutions</title>
+<meta name="description" content="سجّل بياناتك للعمل مع دورا لينك سوليوشنز — Register to work with Dora Link Solutions">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1f4d">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M2.5 29.5A18.5 18.5 0 0 1 21 11' fill='none' stroke='%23ff7a1a' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='29.5' r='9.6' fill='none' stroke='%231d4ed8' stroke-width='6.2'/%3E%3Crect x='27.6' y='5' width='6.8' height='34.6' rx='3.4' fill='%231d4ed8'/%3E%3Ccircle cx='21' cy='11' r='3.3' fill='%23ff7a1a'/%3E%3C/svg%3E">
@@ -17,9 +17,9 @@
    COLOUR and TYPE: Dora brand — off-white / deep navy, blue structure, orange actions; Readex Pro titles, IBM Plex Sans Arabic text
    LAYOUT: slim header, one calm column, stepper, sticky next/back bar on phones */
 :root{color-scheme:light dark;
---bg:light-dark(#f6f8fc,#060c1b);--card:light-dark(#ffffff,#0e1832);--ink:light-dark(#0b1530,#e8edf7);--mute:light-dark(#56617b,#93a2c1);--line:light-dark(#dde4f0,#1b2949);
---g:light-dark(#1d4ed8,#60a5fa);--o:#ff7a1a;--gt:light-dark(rgba(29,78,216,.08),rgba(96,165,250,.12));--sh:light-dark(0 24px 60px -30px rgba(11,31,77,.35),0 24px 60px -30px rgba(0,0,0,.8))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--warnc:#9a3d00;--bg:#f6f8fc;--card:#ffffff;--ink:#0b1530;--mute:#56617b;--line:#dde4f0;
+--g:#1d4ed8;--o:#ff7a1a;--gt:rgba(29,78,216,.08);--sh:0 24px 60px -30px rgba(11,31,77,.35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{--warnc:#ffb27a;--bg:#060c1b;--card:#0e1832;--ink:#e8edf7;--mute:#93a2c1;--line:#1b2949;--g:#60a5fa;--gt:rgba(96,165,250,.12);--sh:0 24px 60px -30px rgba(0,0,0,.8)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--warnc:#ffb27a;--bg:#060c1b;--card:#0e1832;--ink:#e8edf7;--mute:#93a2c1;--line:#1b2949;--g:#60a5fa;--gt:rgba(96,165,250,.12);--sh:0 24px 60px -30px rgba(0,0,0,.8)}}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;
@@ -66,7 +66,7 @@ textarea{min-height:90px;resize:vertical}
 .up b{display:block;font-size:15px}.up span{color:var(--mute);font-size:13px}
 .up.ok{border-style:solid;border-color:#16a34a}.up.bad{border-color:#e5484d}
 .err{color:#e5484d;font-size:13.5px;font-weight:600;min-height:1.2em}
-.warn{padding:12px 14px;border-radius:12px;background:rgba(255,122,26,.12);color:light-dark(#9a3d00,#ffb27a);font-size:14px;font-weight:500}
+.warn{padding:12px 14px;border-radius:12px;background:rgba(255,122,26,.12);color:var(--warnc);font-size:14px;font-weight:500}
 .nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:14px;border:0;font:600 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer;transition:transform .2s}
 .btn.p{background:linear-gradient(135deg,#ff8f3a,#f2610c);color:#fff;box-shadow:0 14px 30px -12px rgba(242,97,12,.6)}.btn.p:hover{transform:translateY(-2px)}
@@ -95,7 +95,7 @@ form{position:relative}
 </defs></svg>
 
 <header>
-  <a class="logo" href="index.html" aria-label="Dora Solutions"><svg width="38" height="38"><use href="#mark"/></svg><b>dora<i>.solutions</i></b></a>
+  <a class="logo" href="index.html" aria-label="Dora Link Solutions"><svg width="38" height="38"><use href="#mark"/></svg><b>dora<i style="font-size:1em;font-weight:800">link</i><i style="color:inherit;opacity:.72;margin-left:.22em;font-size:.42em;font-weight:600;letter-spacing:.02em">solutions</i></b></a>
   <button class="ib" id="lg" type="button">EN</button>
   <button class="ib" id="th" type="button" aria-label="Theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </header>
@@ -186,22 +186,22 @@ const SCRIPT_URL='https://script.google.com/macros/s/AKfycbx40LD3kyYPeHrzYxpi_UA
 /* ================================================================================== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const L={
-ar:{kick:'التوظيف — Dora Solutions',h1:'سجّل بياناتك للعمل معنا',lede:'املأ النموذج في ٣ خطوات وارفع صورة الإقامة وصورتك الشخصية. سيتواصل معك فريقنا عند توفر فرصة مناسبة.',s1:'البيانات الشخصية',s2:'العمل والإقامة',s3:'المرفقات والإرسال',
+ar:{kick:'التوظيف — Dora Link Solutions',h1:'سجّل بياناتك للعمل معنا',lede:'املأ النموذج في ٣ خطوات وارفع صورة الإقامة وصورتك الشخصية. سيتواصل معك فريقنا عند توفر فرصة مناسبة.',s1:'البيانات الشخصية',s2:'العمل والإقامة',s3:'المرفقات والإرسال',
 name:'الاسم الكامل',nameH:'كما هو مكتوب في الإقامة',nat:'الجنسية',natO:'اكتب الجنسية',dob:'تاريخ الميلاد',gender:'الجنس',mob:'رقم الجوال',city:'المدينة الحالية',cityP:'مثال: الرياض',waSame:'رقم الواتساب هو نفس رقم الجوال',wa:'رقم الواتساب',
 prof:'المهنة / نوع العمل',profO:'اكتب المهنة',iqProf:'المهنة في الإقامة',iqProfH:'اختياري',iq:'رقم الإقامة',iqExp:'تاريخ انتهاء الإقامة',expWarn:'تنبيه: الإقامة منتهية — يمكنك إكمال التسجيل.',exp:'سنوات الخبرة',sal:'الراتب المتوقع (ريال)',trans:'هل يمكن نقل كفالتك؟',lic:'رخصة القيادة',lang:'اللغات',
 fIq:'صورة الإقامة',fIqH:'صورة واضحة للوجه الأمامي — اضغط للاختيار أو التصوير',fPh:'صورة شخصية',fPhH:'صورة حديثة بخلفية فاتحة',fCv:'السيرة الذاتية أو الشهادات',fCvH:'اختياري — صورة أو PDF حتى 5MB',notes:'ملاحظات إضافية',notesP:'أي معلومات تساعدنا: خبرات سابقة، متى تستطيع البدء…',
-consent:'أوافق على حفظ بياناتي واستخدامها من دورا سوليوشنز لأغراض التوظيف فقط.',back:'السابق',next:'التالي',send:'إرسال الطلب',sending:'جارٍ الإرسال…',
-okH:'تم استلام طلبك بنجاح',okP:'احتفظ برقم الطلب. سيتواصل معك فريق دورا سوليوشنز عبر الجوال أو الواتساب.',privacy:'بياناتك محفوظة بسرية ولا يطّلع عليها إلا فريق دورا سوليوشنز.',
+consent:'أوافق على حفظ بياناتي واستخدامها من دورا لينك سوليوشنز لأغراض التوظيف فقط.',back:'السابق',next:'التالي',send:'إرسال الطلب',sending:'جارٍ الإرسال…',
+okH:'تم استلام طلبك بنجاح',okP:'احتفظ برقم الطلب. سيتواصل معك فريق دورا لينك سوليوشنز عبر الجوال أو الواتساب.',privacy:'بياناتك محفوظة بسرية ولا يطّلع عليها إلا فريق دورا لينك سوليوشنز.',
 eReq:'فضلاً أكمل الحقول المطلوبة.',eMob:'رقم الجوال غير صحيح. مثال: 0512345678',eIq:'رقم الإقامة يجب أن يتكون من 10 أرقام ويبدأ بـ 2.',eFile:'فضلاً ارفع صورة الإقامة والصورة الشخصية.',eBig:'حجم الملف كبير — الحد الأقصى 5MB.',eCons:'فضلاً وافق على حفظ البيانات.',eNet:'تعذّر الإرسال. تحقق من الإنترنت وحاول مرة أخرى.',eCfg:'نظام التسجيل غير مفعّل بعد. تواصل معنا عبر الواتساب.',
 natList:['هندي','باكستاني','بنغلاديشي','نيبالي','سريلانكي','فلبيني','إندونيسي','مصري','سوداني','يمني','أردني','سوري','إثيوبي','كيني','أوغندي','أخرى'],genders:['ذكر','أنثى'],
 profs:['عمالة مهنية','عمالة فردية','عمالة منزلية','عامل نظافة','سائق خاص','كهربائي','سبّاك','فني تكييف وتبريد','لحّام','نجّار','مبلّط','دهّان','فني صيانة عامة','بنّاء','فني ألمنيوم','مشغّل معدات ثقيلة','أخرى'],
 exps:['أقل من سنة','1–2 سنة','3–5 سنوات','6–10 سنوات','أكثر من 10 سنوات'],transL:['نعم','لا','غير متأكد'],licL:['لا يوجد','خاصة','عمومي / نقل ثقيل'],langL:['العربية','الإنجليزية','الأوردو','الهندية','البنغالية','التاغالوغ','أخرى'],choose:'اختر…',lb:'EN'},
-en:{kick:'Careers — Dora Solutions',h1:'Register to work with us',lede:'Fill in the form in 3 steps and upload your Iqama and a personal photo. Our team will contact you when a suitable job is available.',s1:'Personal details',s2:'Work & Iqama',s3:'Uploads & submit',
+en:{kick:'Careers — Dora Link Solutions',h1:'Register to work with us',lede:'Fill in the form in 3 steps and upload your Iqama and a personal photo. Our team will contact you when a suitable job is available.',s1:'Personal details',s2:'Work & Iqama',s3:'Uploads & submit',
 name:'Full name',nameH:'As written on your Iqama',nat:'Nationality',natO:'Type your nationality',dob:'Date of birth',gender:'Gender',mob:'Mobile number',city:'Current city',cityP:'e.g. Riyadh',waSame:'My WhatsApp number is the same as my mobile',wa:'WhatsApp number',
 prof:'Profession / job type',profO:'Type your profession',iqProf:'Profession on Iqama',iqProfH:'Optional',iq:'Iqama number',iqExp:'Iqama expiry date',expWarn:'Note: your Iqama has expired — you can still register.',exp:'Years of experience',sal:'Expected salary (SAR)',trans:'Can your sponsorship be transferred?',lic:'Driving licence',lang:'Languages',
 fIq:'Iqama photo',fIqH:'Clear photo of the front side — tap to choose or take a photo',fPh:'Personal photo',fPhH:'Recent photo on a light background',fCv:'CV or certificates',fCvH:'Optional — image or PDF up to 5MB',notes:'Additional notes',notesP:'Anything that helps: past experience, when you can start…',
-consent:'I agree that Dora Solutions may store and use my data for recruitment purposes only.',back:'Back',next:'Next',send:'Submit application',sending:'Sending…',
-okH:'Your application was received',okP:'Keep your reference number. The Dora Solutions team will contact you by phone or WhatsApp.',privacy:'Your data is kept confidential and seen only by the Dora Solutions team.',
+consent:'I agree that Dora Link Solutions may store and use my data for recruitment purposes only.',back:'Back',next:'Next',send:'Submit application',sending:'Sending…',
+okH:'Your application was received',okP:'Keep your reference number. The Dora Link Solutions team will contact you by phone or WhatsApp.',privacy:'Your data is kept confidential and seen only by the Dora Link Solutions team.',
 eReq:'Please complete the required fields.',eMob:'Invalid mobile number. Example: 0512345678',eIq:'The Iqama number must be 10 digits starting with 2.',eFile:'Please upload your Iqama photo and personal photo.',eBig:'File is too large — maximum 5MB.',eCons:'Please agree to the data consent.',eNet:'Could not send. Check your internet and try again.',eCfg:'Registration is not active yet. Please contact us on WhatsApp.',
 natList:['Indian','Pakistani','Bangladeshi','Nepali','Sri Lankan','Filipino','Indonesian','Egyptian','Sudanese','Yemeni','Jordanian','Syrian','Ethiopian','Kenyan','Ugandan','Other'],genders:['Male','Female'],
 profs:['Professional worker','Individual worker','Domestic worker','Cleaning worker','Private driver','Electrician','Plumber','HVAC technician','Welder','Carpenter','Tiler','Painter','Maintenance technician','Mason','Aluminium fabricator','Heavy equipment operator','Other'],
@@ -211,7 +211,7 @@ const files={iq:null,ph:null,cv:null};
 const opts=(el,arr,keep)=>{const v=el.selectedIndex;el.innerHTML=`<option value="">${t('choose')}</option>`+arr.map((x,i)=>`<option value="${i}">${x}</option>`).join('');if(keep&&v>0)el.selectedIndex=v};
 const chips=(el,name,arr,type)=>{const sel=[...el.querySelectorAll('input:checked')].map(i=>i.value);el.innerHTML=arr.map((x,i)=>`<label><input type="${type}" name="${name}" value="${i}"${sel.includes(String(i))?' checked':''}><span>${x}</span></label>`).join('')};
 function apply(){
- root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';document.title=(lang==='ar'?'التسجيل للعمل':'Careers')+' | Dora Solutions';
+ root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';document.title=(lang==='ar'?'التسجيل للعمل':'Careers')+' | Dora Link Solutions';
  $$('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(typeof v==='string')e.textContent=v});
  $$('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
  $('#lg').textContent=t('lb');

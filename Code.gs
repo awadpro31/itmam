@@ -1,12 +1,12 @@
 /**
- * Dora Solutions — Recruitment register (Google Sheets + Apps Script)
+ * Dora Link Solutions — Recruitment register (Google Sheets + Apps Script)
  * Receives applications from join.html, stores them in a styled register,
  * saves Iqama photo / personal photo / CV in a private Drive folder,
  * and keeps a live dashboard. Only the owner of this Sheet & Drive sees the data.
  */
 const REG  = 'المتقدمون';
 const DASH = 'لوحة المتابعة';
-const FOLDER_NAME = 'Dora Solutions — مرفقات المتقدمين';
+const FOLDER_NAME = 'Dora Link Solutions — مرفقات المتقدمين';
 const STATUSES = ['جديد', 'تم التواصل', 'مقابلة', 'مقبول', 'تم التوظيف', 'مرفوض'];
 const HEAD_ROW = 3, FIRST = 4;
 const C = { navy: '#0b1f4d', blue: '#1d4ed8', blue2: '#2563eb', sky: '#3b82f6', orange: '#ff7a1a', slate: '#475569', head: '#e8eefc', ink: '#0b1530', band: '#f6f8fd', line: '#d6deec' };
@@ -37,7 +37,7 @@ function onOpen() {
 function setup() {
   const ss = ss_();
   ss.setSpreadsheetTimeZone('Asia/Riyadh');
-  ss.rename('Dora Solutions — سجل المتقدمين للعمل');
+  ss.rename('Dora Link Solutions — سجل المتقدمين للعمل');
   const sh = ss.getSheetByName(REG) || ss.insertSheet(REG, 0);
   const rows = Math.max(sh.getMaxRows(), 2000);
   if (sh.getMaxRows() < rows) sh.insertRowsAfter(sh.getMaxRows(), rows - sh.getMaxRows());
@@ -48,7 +48,7 @@ function setup() {
 
   // Row 1 — banner
   sh.getRange(1, 1, 1, N).setBackground(C.navy);
-  sh.getRange(1, 1).setValue('Dora Solutions  |  سجل المتقدمين للعمل  —  Recruitment Register').setFontColor('#ffffff').setFontSize(15).setFontWeight('bold').setHorizontalAlignment('right');
+  sh.getRange(1, 1).setValue('Dora Link Solutions  |  سجل المتقدمين للعمل  —  Recruitment Register').setFontColor('#ffffff').setFontSize(15).setFontWeight('bold').setHorizontalAlignment('right');
   sh.setRowHeight(1, 46);
   // Row 2 — group bands
   let start = 1;
@@ -125,7 +125,7 @@ function buildDashboard_(ss) {
   [16, 150, 16, 150, 16, 150, 16, 150, 16, 150, 16, 150, 16, 16].forEach((w, i) => d.setColumnWidth(i + 1, w));
   const ref = k => `'${REG}'!${L(k)}${FIRST}:${L(k)}`;
 
-  d.getRange('A1:N1').merge().setValue('Dora Solutions  |  لوحة متابعة التوظيف').setBackground(C.navy).setFontColor('#fff').setFontSize(16).setFontWeight('bold').setHorizontalAlignment('right');
+  d.getRange('A1:N1').merge().setValue('Dora Link Solutions  |  لوحة متابعة التوظيف').setBackground(C.navy).setFontColor('#fff').setFontSize(16).setFontWeight('bold').setHorizontalAlignment('right');
   d.setRowHeight(1, 50);
   d.getRange('A2:N2').merge().setFormula('="آخر تحديث: "&TEXT(NOW(),"yyyy-mm-dd hh:mm")').setFontColor('#8592ad').setFontSize(9).setHorizontalAlignment('right');
 
