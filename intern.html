@@ -132,14 +132,14 @@ form{position:relative}
       <div class="row">
         <label><span class="req" data-t="nat"></span><select id="nat"></select></label>
         <label id="natOw" hidden><span class="req" data-t="natO"></span><input id="natO"></label>
-        <label><span class="req" data-t="idNo"></span><input id="idNo" inputmode="numeric" dir="ltr" maxlength="10" placeholder="1xxxxxxxxx"></label>
+        <label><span class="req" data-t="idNo"></span><input id="idNo" dir="ltr" placeholder=""></label>
       </div>
       <div class="row">
         <label><span class="req" data-t="dob"></span><input id="dob" type="date"></label>
         <label><span class="req" data-t="city"></span><input id="city" data-tp="cityP"></label>
       </div>
       <div class="row">
-        <label><span class="req" data-t="mob"></span><input id="mob" type="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel"></label>
+        <label><span class="req" data-t="mob"></span><input id="mob" type="tel" inputmode="tel" dir="ltr" placeholder="+9665xxxxxxxx" autocomplete="tel"></label>
         <label><span class="req" data-t="email"></span><input id="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
       </div>
       <label class="chk"><input type="checkbox" id="waSame" checked><span data-t="waSame"></span></label>
@@ -264,14 +264,14 @@ function apply(){
  chips($('#eq'),'eq',t('eqL'),'radio');chips($('#dur'),'dur',t('durL'),'radio');chips($('#rot'),'rot',t('rotL'),'checkbox');chips($('#src'),'src',t('srcL'),'radio');
  $('#docsL').innerHTML=t('docs').map(x=>`<li>${x}</li>`).join('');
  bindEq();setNext()}
-function bindId(){const u=()=>{const k=radio('idType');const lb=document.querySelector('[data-t=idNo]');lb.textContent=k===''?t('idNo'):t('idNoL')[+k];$('#idNo').placeholder=k===''?'1xxxxxxxxx':t('idPh')[+k]};$$('input[name=idType]').forEach(i=>i.onchange=u);u()}
+function bindId(){const u=()=>{const k=radio('idType');const lb=document.querySelector('[data-t=idNo]');lb.textContent=k===''?t('idNo'):t('idNoL')[+k];$('#idNo').placeholder=''};$$('input[name=idType]').forEach(i=>i.onchange=u);u()}
 function bindEq(){$$('input[name=uniLoc]').forEach(i=>i.onchange=()=>{$('#eqW').hidden=radio('uniLoc')!=='1'})}
 $('#lg').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('itmam-lang',lang)}catch(_){}apply()});
 $('#th').addEventListener('click',()=>{const c=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('itmam-theme',n)}catch(_){}});
 $('#nat').addEventListener('change',e=>{$('#natOw').hidden=e.target.value!==String(t('natList').length-1)});
 $('#spec').addEventListener('change',e=>{$('#specOw').hidden=e.target.value!==String(t('specs').length-1)});
 $('#waSame').addEventListener('change',e=>{$('#waW').hidden=e.target.checked});
-$('#idNo').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10)});
+
 if(qs.get('ref'))$('#refc').value=qs.get('ref').slice(0,40);
 
 const readB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
@@ -299,9 +299,8 @@ function check(s){
   need(['#nameAr','#nameEn','#nat','#dob','#city']);
   if(!$('#natOw').hidden)need(['#natO']);
   if(!radio('gender')||!radio('idType'))bad=true;
-  const rx=[/^1\d{9}$/,/^2\d{9}$/,/^[34]\d{9}$/][+(radio('idType')||0)];
-  if(!rx.test(val('#idNo'))){mark($('#idNo'),true);if(!bad)msg=t('eId');bad=true}
-  const m=val('#mob').replace(/\s/g,'');if(!/^(05\d{8}|\+?9665\d{8})$/.test(m)){mark($('#mob'),true);if(!bad)msg=t('eMob');bad=true}
+  if(!val('#idNo')){mark($('#idNo'),true);if(!bad)msg=t('eReq');bad=true}
+  const m=val('#mob').replace(/\s/g,'');if(!m){mark($('#mob'),true);if(!bad)msg=t('eReq');bad=true}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('#email'))){mark($('#email'),true);if(!bad)msg=t('eMail');bad=true}}
  if(s===1){
   need(['#spec','#uni','#gy']);
