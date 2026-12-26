@@ -1,0 +1,14 @@
+ربط صفحة تسجيل الامتياز (intern.html) بـ Google Sheet
+
+1) افتح script.google.com ← New project.
+2) امسح الكود الموجود والصق محتوى ملف Intern.gs كله، ثم احفظ (Ctrl+S).
+3) من القائمة فوق اختار الدالة setup ودوس Run ← Review permissions ← اختار حسابك ← Advanced ← Go to project ← Allow.
+   (ينشئ الشيت "Dora Link Solutions — تسجيل برنامج الامتياز" في الـ Drive بتاعك + لوحة المتابعة + فولدر المستندات)
+4) Deploy ← New deployment ← النوع Web app:
+   Execute as: Me   |   Who has access: Anyone   ← Deploy ← انسخ رابط Web app.
+5) افتح intern.html، وفي السطر:  const SCRIPT_URL='';
+   الصق الرابط بين العلامتين، واحفظ وارفع الملف على الاستضافة.
+
+روابط التسويق (عشان تعرف كل طالب جا من وين):
+  intern.html?utm_source=instagram&utm_campaign=jan-2027
+  intern.html?ref=AHMED   ← كود إحالة لكل مندوب/سفير

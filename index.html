@@ -56,8 +56,8 @@ header.s{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter
 .logo b{display:block;font:800 25px/1 Sora,"Readex Pro",sans-serif;letter-spacing:-.04em;color:var(--ink);direction:ltr;unicode-bidi:isolate;text-align:start}
 .logo b i{font-style:normal;font-weight:600;font-size:.6em;letter-spacing:-.01em;color:var(--mint)}
 .logo small{display:block;font:500 11px/1.2 "IBM Plex Sans Arabic";color:var(--mute);margin-top:5px}
-nav{display:flex;gap:2px;flex-wrap:wrap}
-nav a{position:relative;padding:8px 9px;border-radius:10px;font-weight:500;color:var(--mute);transition:color .2s;white-space:nowrap}
+nav{display:flex;gap:0;flex-wrap:nowrap}
+nav a{position:relative;padding:8px 8px;font-size:15px;border-radius:10px;font-weight:500;color:var(--mute);transition:color .2s;white-space:nowrap}
 nav a::after{content:"";position:absolute;bottom:2px;right:50%;width:6px;height:6px;background:var(--mint);transform:translateX(50%) rotate(45deg) scale(0);transition:transform .25s}
 nav a:hover{color:var(--g)}nav a:hover::after{transform:translateX(50%) rotate(45deg) scale(1)}
 .tg{display:flex;gap:6px}
@@ -233,11 +233,22 @@ footer{background:var(--bg);border-top:1px solid var(--line)}
 .js .rv{opacity:0;transform:perspective(1000px) rotateX(16deg) translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
-@media(max-width:1240px){nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--bg);flex-direction:column;padding:10px 16px;border-bottom:1px solid var(--line);box-shadow:var(--sh)}nav.open{display:flex}.menu{display:grid}header{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}}
+@media(max-width:1320px){nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--bg);flex-direction:column;padding:10px 16px;border-bottom:1px solid var(--line);box-shadow:var(--sh)}nav.open{display:flex}.menu{display:grid}header{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}}
 @media(max-width:960px){.hgrid,.cat,.why,.rq,.labg{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.fig{max-width:520px;margin:0 auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cinfo{position:relative;top:0;min-height:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:640px){.hd>.btn{display:none}.trades{grid-template-columns:repeat(2,minmax(0,1fr))}.row3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.steps,.feats,.row2{grid-template-columns:minmax(0,1fr)}.seg span{min-height:68px;font-size:13px}.logo b{font-size:30px}.logo small{display:none}.stats{margin-top:-20px}.stats div{padding:18px 16px}.btn{width:100%}.hero .cta{flex-direction:column}.ib{width:42px;height:42px}.hd{gap:8px}.waf a.b{width:56px;height:56px}}
 #nav a,header .btn{white-space:nowrap}
+.trn{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tsp{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.tsp span{padding:7px 13px;border-radius:999px;background:var(--gt);color:var(--g);font-weight:600;font-size:13.5px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 24px 60px -30px rgba(11,31,77,.35);position:relative;overflow:hidden}
+.tcard:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--o,#ff7a1a),#1d4ed8)}
+.tcard h3{margin:0 0 14px;font-size:18px}
+.tcard ol{margin:0;padding:0;list-style:none;display:grid;gap:11px;counter-reset:d}
+.tcard li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mute);counter-increment:d}
+.tcard li:before{content:counter(d);flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#ff7a1a;color:#fff;font-weight:700;font-size:13px}
+.tacts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:960px){.trn{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -261,7 +272,7 @@ footer{background:var(--bg);border-top:1px solid var(--line)}
     <span><b data-th="logo">dora<i style="font-size:1em;font-weight:800">link</i><i style="color:inherit;opacity:.72;margin-left:.22em;font-size:.42em;font-weight:600;letter-spacing:.02em">solutions</i></b><small data-t="sub">لخدمات الأعمال والتعقيب</small></span>
   </a>
   <nav id="nav">
-    <a href="#top" data-t="n1">الرئيسية</a><a href="#services" data-t="n2">الخدمات</a><a href="#labour" data-t="n3">العمالة الماهرة</a><a href="#how" data-t="n4">كيف نعمل</a><a href="#why" data-t="n5">لماذا دورا</a><a href="join.html" data-t="n7">التوظيف</a><a href="#request" data-t="n6">اطلب خدمة</a>
+    <a href="#top" data-t="n1">الرئيسية</a><a href="#services" data-t="n2">الخدمات</a><a href="#labour" data-t="n3">العمالة الماهرة</a><a href="#how" data-t="n4">كيف نعمل</a><a href="#why" data-t="n5">لماذا دورا</a><a href="join.html" data-t="n7">التوظيف</a><a href="#training" data-t="n8">الامتياز</a><a href="#request" data-t="n6">اطلب خدمة</a>
   </nav>
   <div class="tg">
     <button class="ib" id="lg" type="button" aria-label="English">EN</button>
@@ -343,7 +354,25 @@ footer{background:var(--bg);border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band alt" id="how">
+<section class="band alt" id="training">
+  <div class="wrap trn">
+    <div class="rv">
+      <div class="kick" data-t="tk">مركز التدريب — برنامج الامتياز</div>
+      <h2 data-t="th2">سنة امتياز في مستشفى جامعي</h2>
+      <p class="lede" data-t="tl"></p>
+      <div class="tsp" id="tsp"></div>
+      <div class="tacts">
+        <a class="btn p" href="intern.html"><span data-t="tcta">سجّل في برنامج الامتياز</span><svg class="fx"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+    <div class="tcard rv" style="--d:.15s">
+      <h3 data-t="tdT">المستندات المطلوبة للتقديم</h3>
+      <ol id="tdocs"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
   <div class="wrap">
     <div class="rv"><div class="kick" data-t="hwk"></div><h2 data-t="hwh"></h2><p class="lede" data-t="hwl"></p></div>
     <div class="track" id="track" aria-hidden="true"></div>
@@ -351,7 +380,7 @@ footer{background:var(--bg);border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band" id="why">
+<section class="band alt" id="why">
   <div class="wrap why">
     <div class="rv">
       <div class="kick" data-t="wk"></div>
@@ -420,7 +449,7 @@ footer{background:var(--bg);border-top:1px solid var(--line)}
 <footer class="band" style="padding-block:34px">
   <div class="wrap ft">
     <a class="logo" href="#top"><svg width="36" height="36"><use href="#mark"/></svg><span><b style="font-size:26px" data-th="logo">dora<i style="font-size:1em;font-weight:800">link</i><i style="color:inherit;opacity:.72;margin-left:.22em;font-size:.42em;font-weight:600;letter-spacing:.02em">solutions</i></b><small data-t="sub"></small></span></a>
-    <p><a href="join.html" data-t="jf" style="color:var(--g);font-weight:600;margin-inline-end:16px">سجّل للعمل معنا</a>© <span id="yr"></span> <span data-t="rights"></span></p>
+    <p><a href="join.html" data-t="jf" style="color:var(--g);font-weight:600;margin-inline-end:16px">سجّل للعمل معنا</a><a href="intern.html" data-t="tcta" style="color:var(--g);font-weight:600;margin-inline-end:16px">سجّل في برنامج الامتياز</a>© <span id="yr"></span> <span data-t="rights"></span></p>
   </div>
 </footer>
 
@@ -452,7 +481,7 @@ c1:'واتساب واتصال — الرقم الأول',c2:'البريد الإ
 who:'مقدّم الطلب',tind:'فرد',test:'مؤسسة فردية',tco:'شركة',onE:'اسم المؤسسة',onC:'اسم الشركة',cr:'الرقم الموحد للمنشأة',crh:'الرقم الموحد اختياري — يسرّع مراجعة ملف المنشأة. يبدأ بـ 7 ومكوّن من 10 أرقام.',nm:'الاسم الكامل',nm2:'اسم المسؤول / مقدّم الطلب',mob:'رقم الجوال',city:'المدينة',cityph:'مثال: الرياض',svc:'الخدمة المطلوبة',labg:'توريد العمالة',labo:'توريد عمالة',other:'خدمة أخرى (أوضحها في التفاصيل)',trade:'نوع العمالة / المهنة',cnt:'عدد العمالة',dur:'مدة التوريد',durs:['شهر واحد','3 أشهر','6 أشهر','سنة','حسب المشروع'],notes:'تفاصيل إضافية',notesph:'رقم المنشأة، موقع المشروع، أي ملاحظات تساعدنا',submit:'إرسال الطلب عبر واتساب',send:'فتح واتساب مرة أخرى',send2:'إرسال للرقم الثاني',sent:'تم فتح واتساب وطلبك مكتوب في المحادثة — اضغط «إرسال» داخل واتساب لإتمام الإرسال. إن لم تُفتح المحادثة، استخدم الأزرار أدناه.',copy:'نسخ نص الطلب',copied:'تم النسخ',copyF:'حدّد النص وانسخه يدوياً',
 eN:'فضلاً اكتب الاسم.',eM:'رقم الجوال غير صحيح. مثال: 0512345678',eO:x=>`فضلاً اكتب ${x}.`,eC:'الرقم الموحد يجب أن يبدأ بـ 7 ويتكوّن من 10 أرقام.',eK:'فضلاً اكتب عدد العمالة (1 أو أكثر).',
 mT:'طلب خدمة — دورا لينك سوليوشنز',mN:'الاسم',mM:'الجوال',mW:'مقدّم الطلب',mR:'الرقم الموحد',mC:'المدينة',mS:'الخدمة',mTr:'نوع العمالة',mK:'عدد العمالة',mD:'المدة',mX:'التفاصيل',
-jf:'سجّل للعمل معنا',rights:'مؤسسة دورا لينك — الرقم الوطني الموحد 7054656207. جميع الحقوق محفوظة.',waf:'تواصل معنا عبر واتساب',waMsg:'السلام عليكم، أرغب في الاستفسار عن خدمات دورا لينك سوليوشنز.',lang:'English',langB:'EN'},
+jf:'سجّل للعمل معنا',n8:'الامتياز',tk:'مركز التدريب — برنامج الامتياز',th2:'سنة امتياز في مستشفى جامعي',tl:'برنامج تدريب امتياز معتمد لخريجي وطلاب السنة الأخيرة في جميع التخصصات الصحية، بتدوير على أقسام المستشفى الجامعي وتحت إشراف استشاريين. سجّل بياناتك وارفع مستنداتك أونلاين في دقائق.',tcta:'سجّل في برنامج الامتياز',tdT:'المستندات المطلوبة للتقديم',tdocs:['صورة شخصية حديثة بخلفية بيضاء','الهوية الوطنية أو الإقامة أو تأشيرة الزيارة مع الجواز','السجل الأكاديمي (كشف الدرجات)','خطاب الجامعة أو إفادة طالب امتياز / وثيقة التخرج','السيرة الذاتية','شهادة BLS سارية (إن وجدت)'],tspL:['طب بشري','طب أسنان','صيدلة','تمريض','مختبرات','أشعة','علاج طبيعي','تغذية','تخدير','رعاية تنفسية','طوارئ','صحة عامة'],rights:'مؤسسة دورا لينك — الرقم الوطني الموحد 7054656207. جميع الحقوق محفوظة.',waf:'تواصل معنا عبر واتساب',waMsg:'السلام عليكم، أرغب في الاستفسار عن خدمات دورا لينك سوليوشنز.',lang:'English',langB:'EN'},
 en:{title:'Dora Link Solutions',logo:'dora<i style="font-size:1em;font-weight:800">link</i><i style="color:inherit;opacity:.72;margin-left:.22em;font-size:.42em;font-weight:600;letter-spacing:.02em">solutions</i>',sub:'Business & government services',n1:'Home',n2:'Services',n3:'Manpower',n4:'How it works',n5:'Why Dora',n6:'Request',n7:'Careers',cta:'Request a service',menu:'Menu',theme:'Toggle dark and light mode',
 hk:'Government services office',h1:'Your government transactions, <em>completed</em> with confidence',hl:'Dora Link Solutions handles residency and visa procedures, service transfers and passport matters, plus everything sole establishments and companies need — from commercial registration to Qiwa, GOSI and Wage Protection — and supplies skilled manpower. You ask, we complete.',start:'Start your request',browse:'Browse services',hint:'Drag to rotate · click to interact',
 s1:'Government services',s2:'Specialised departments',s3:'Workforce categories',s4b:'To completion',s4:'Every step followed up',
@@ -465,7 +494,7 @@ c1:'WhatsApp & call — line 1',c2:'Email',c3:'WhatsApp & call — line 2',call:
 who:'Applicant',tind:'Individual',test:'Sole establishment',tco:'Company',onE:'Establishment name',onC:'Company name',cr:'Unified establishment number',crh:'Optional — speeds up reviewing the establishment file. Starts with 7, 10 digits.',nm:'Full name',nm2:'Contact person',mob:'Mobile number',city:'City',cityph:'e.g. Riyadh',svc:'Service',labg:'Manpower supply',labo:'Manpower supply',other:'Other service (describe below)',trade:'Worker type / trade',cnt:'Number of workers',dur:'Supply duration',durs:['1 month','3 months','6 months','1 year','Per project'],notes:'Additional details',notesph:'Establishment number, project location, anything that helps us',submit:'Send request via WhatsApp',send:'Open WhatsApp again',send2:'Send to line 2',sent:'WhatsApp is open with your request written in the chat — press Send inside WhatsApp to finish. If the chat did not open, use the buttons below.',copy:'Copy request text',copied:'Copied',copyF:'Select the text and copy it',
 eN:'Please enter your name.',eM:'Invalid mobile number. Example: 0512345678',eO:x=>`Please enter the ${x.toLowerCase()}.`,eC:'The unified number must start with 7 and have 10 digits.',eK:'Please enter the number of workers (1 or more).',
 mT:'Service request — Dora Link Solutions',mN:'Name',mM:'Mobile',mW:'Applicant',mR:'Unified number',mC:'City',mS:'Service',mTr:'Worker type',mK:'Workers',mD:'Duration',mX:'Details',
-jf:'Register to work with us',rights:'Dora Link Solutions — Unified No. 7054656207. All rights reserved.',waf:'Chat with us on WhatsApp',waMsg:'Hello, I would like to ask about Dora Link Solutions’ services.',lang:'العربية',langB:'ع'}};
+jf:'Register to work with us',n8:'Internship',tk:'Training Center — Internship Program',th2:'Your internship year at a university hospital',tl:'An internship training program for graduates and final-year students in all health specialties, rotating through the university hospital departments under consultant supervision. Register and upload your documents online in minutes.',tcta:'Register for the internship',tdT:'Documents required to apply',tdocs:['Recent personal photo on a white background','National ID, Iqama, or visit visa with passport','Academic transcript','University letter / intern status letter or graduation document','CV','Valid BLS certificate (if any)'],tspL:['Medicine','Dentistry','Pharmacy','Nursing','Laboratory','Radiology','Physiotherapy','Nutrition','Anesthesia','Respiratory therapy','Emergency','Public health'],rights:'Dora Link Solutions — Unified No. 7054656207. All rights reserved.',waf:'Chat with us on WhatsApp',waMsg:'Hello, I would like to ask about Dora Link Solutions’ services.',lang:'العربية',langB:'ع'}};
 const IC={
  visa:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/><circle cx="16" cy="15.5" r="1.5"/>',swap:'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',
  pass:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',shop:'<path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M10 20v-6h4v6"/>',
@@ -538,6 +567,7 @@ $('#labcta').addEventListener('click',()=>{$('#sv').value='lab';syncSv()});
 function applyLang(){
  root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';document.title=t('title');
  $$('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.textContent=v});
+ {const a=document.getElementById('tdocs'),b=document.getElementById('tsp');if(a)a.innerHTML=t('tdocs').map(x=>'<li>'+x+'</li>').join('');if(b)b.innerHTML=t('tspL').map(x=>'<span>'+x+'</span>').join('')}
  $$('[data-th]').forEach(el=>el.innerHTML=t(el.dataset.th));
  $$('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
  $$('[data-ta]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ta)));
